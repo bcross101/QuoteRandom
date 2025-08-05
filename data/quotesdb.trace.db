@@ -1,0 +1,167 @@
+2025-08-02 16:55:17.797270-05:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "FIRST_NAME" not found; SQL statement:
+INSERT INTO quote (text, first_name, last_name) VALUES
+('Don''t watch the clock; do what it does. Keep going.', 'Sam', 'Levenson'),
+('Everything you can imagine is real.', 'Pablo', 'Picasso'),
+('Turn your wounds into wisdom.', 'Oprah', 'Winfrey'),
+('Do not wait for leaders; do it alone, person to person.', 'Mother', 'Teresa'),
+('Try not to become a man of success but rather a man of value.', 'Albert', 'Einstein'),
+('Failure is the condiment that gives success its flavor.', 'Truman', 'Capote'),
+('We are what we repeatedly do. Excellence, then, is not an act, but a habit.', 'Aristotle', ''),
+('Whether you think you can or you think you can’t, you’re right.', 'Henry', 'Ford'),
+('Success is stumbling from failure to failure with no loss of enthusiasm.', 'Winston', 'Churchill'),
+('It always seems impossible until it’s done.', 'Nelson', 'Mandela') [42122-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.table.Table.getColumn(Table.java:786)
+	at org.h2.command.Parser.parseColumn(Parser.java:1171)
+	at org.h2.command.Parser.parseColumnList(Parser.java:1156)
+	at org.h2.command.Parser.parseInsert(Parser.java:1530)
+	at org.h2.command.Parser.parsePrepared(Parser.java:698)
+	at org.h2.command.Parser.parse(Parser.java:581)
+	at org.h2.command.Parser.parse(Parser.java:556)
+	at org.h2.command.Parser.prepareCommand(Parser.java:484)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:645)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:561)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1164)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1344)
+	at org.h2.server.web.WebApp.query(WebApp.java:1142)
+	at org.h2.server.web.WebApp.query(WebApp.java:1118)
+	at org.h2.server.web.WebApp.process(WebApp.java:244)
+	at org.h2.server.web.WebApp.processRequest(WebApp.java:176)
+	at org.h2.server.web.JakartaWebServlet.doGet(JakartaWebServlet.java:129)
+	at org.h2.server.web.JakartaWebServlet.doPost(JakartaWebServlet.java:166)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1447)
+2025-08-02 16:55:56.181977-05:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "[*]QUOTE"; SQL statement:
+QUOTE [42000-232]
+2025-08-02 16:59:23.358501-05:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "INSERT INTO quote (text, author_first_name, author_last_name) VALUES\000d\000a('Opportunities don’t happen. You create them.', 'Chris', 'Grosser'),\000d\000a('Success is not the key to happiness. Happiness is the key to success.', 'Albert', 'Schweitzer'),\000d\000a('Your time is limited, so don’t waste it living someone else’s life.', 'Steve', 'Jobs'),\000d\000a('Do what you can, with what you have, where you are.', 'Theodore', 'Roosevelt'),\000d\000a('If you want to lift yourself up, lift up someone else.', 'Booker', 'Washington'),\000d\000a('Don’t be afraid to give up the good to go for the great.', 'John', 'D. Rockefeller'),\000d\000a('I find that the harder I work, the more luck I seem to have.', 'Thomas', 'Jefferson'),\000d\000a('Success usually comes to those who are too busy to be looking for it.', 'Henry David', 'Thoreau'),\000d\000a('The way to get started is to quit talking and begin doing.', 'Walt', 'Disney'),\000d\000a('Don't let yesterday take up too much of today.', 'Will', 'Rogers'),\000d\000a('If you are not willing to risk the usual, you will have to settle for the ordinary.', 'Jim', 'Rohn'),\000d\000a('The ones who are crazy enough to think they can change the world, are the ones that do.', 'Rob', 'Siltanen'),\000d\000a('Hardships often prepare ordinary people for an extraordinary destiny.', 'C.S.', 'Lewis'),\000d\000a('Success is walking from failure to failure with no loss of enthusiasm.', 'Winston', 'Churchill'),\000d\000a('The only limit to our realization of tomorrow is our doubts of today.', 'Franklin', 'Roosevelt'),\000d\000a('The only place where success comes before work is in the dictionary.', 'Vidal', 'Sassoon'),\000d\000a('Believe you can and you[*]’re halfway there.', 'Theodore', 'Roosevelt'),\000d\000a('What you do speaks so loudly that I cannot hear what you say.', 'Ralph', 'Waldo Emerson'),\000d\000a('The future belongs to those who believe in the beauty of their dreams.', 'Eleanor', 'Roosevelt'),\000d\000a('Strive not to be a success, but rather to be of value.', 'Albert', 'Einstein');"; SQL statement:
+INSERT INTO quote (text, author_first_name, author_last_name) VALUES
+('Opportunities don’t happen. You create them.', 'Chris', 'Grosser'),
+('Success is not the key to happiness. Happiness is the key to success.', 'Albert', 'Schweitzer'),
+('Your time is limited, so don’t waste it living someone else’s life.', 'Steve', 'Jobs'),
+('Do what you can, with what you have, where you are.', 'Theodore', 'Roosevelt'),
+('If you want to lift yourself up, lift up someone else.', 'Booker', 'Washington'),
+('Don’t be afraid to give up the good to go for the great.', 'John', 'D. Rockefeller'),
+('I find that the harder I work, the more luck I seem to have.', 'Thomas', 'Jefferson'),
+('Success usually comes to those who are too busy to be looking for it.', 'Henry David', 'Thoreau'),
+('The way to get started is to quit talking and begin doing.', 'Walt', 'Disney'),
+('Don't let yesterday take up too much of today.', 'Will', 'Rogers'),
+('If you are not willing to risk the usual, you will have to settle for the ordinary.', 'Jim', 'Rohn'),
+('The ones who are crazy enough to think they can change the world, are the ones that do.', 'Rob', 'Siltanen'),
+('Hardships often prepare ordinary people for an extraordinary destiny.', 'C.S.', 'Lewis'),
+('Success is walking from failure to failure with no loss of enthusiasm.', 'Winston', 'Churchill'),
+('The only limit to our realization of tomorrow is our doubts of today.', 'Franklin', 'Roosevelt'),
+('The only place where success comes before work is in the dictionary.', 'Vidal', 'Sassoon'),
+('Believe you can and you’re halfway there.', 'Theodore', 'Roosevelt'),
+('What you do speaks so loudly that I cannot hear what you say.', 'Ralph', 'Waldo Emerson'),
+('The future belongs to those who believe in the beauty of their dreams.', 'Eleanor', 'Roosevelt'),
+('Strive not to be a success, but rather to be of value.', 'Albert', 'Einstein'); [42000-232]
+2025-08-02 17:00:52.642490-05:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "INSERT INTO quote (text, author_first_name, author_last_name) VALUES\000d\000a('Opportunities don’t happen. You create them.', 'Chris', 'Grosser'),\000d\000a('Success is not the key to happiness. Happiness is the key to success.', 'Albert', 'Schweitzer'),\000d\000a('Your time is limited, so don’t waste it living someone else’s life.', 'Steve', 'Jobs'),\000d\000a('Do what you can, with what you have, where you are.', 'Theodore', 'Roosevelt'),\000d\000a('If you want to lift yourself up, lift up someone else.', 'Booker', 'Washington'),\000d\000a('Don’t be afraid to give up the good to go for the great.', 'John', 'D. Rockefeller'),\000d\000a('I find that the harder I work, the more luck I seem to have.', 'Thomas', 'Jefferson'),\000d\000a('Success usually comes to those who are too busy to be looking for it.', 'Henry David', 'Thoreau'),\000d\000a('The way to get started is to quit talking and begin doing.', 'Walt', 'Disney'),\000d\000a('Don't let yesterday take up too much of today.', 'Will', 'Rogers'),\000d\000a('If you are not willing to risk the usual, you will have to settle for the ordinary.', 'Jim', 'Rohn'),\000d\000a('The ones who are crazy enough to think they can change the world, are the ones that do.', 'Rob', 'Siltanen'),\000d\000a('Hardships often prepare ordinary people for an extraordinary destiny.', 'C.S.', 'Lewis'),\000d\000a('Success is walking from failure to failure with no loss of enthusiasm.', 'Winston', 'Churchill'),\000d\000a('The only limit to our realization of tomorrow is our doubts of today.', 'Franklin', 'Roosevelt'),\000d\000a('The only place where success comes before work is in the dictionary.', 'Vidal', 'Sassoon'),\000d\000a('Believe you can and you[*]’re halfway there.', 'Theodore', 'Roosevelt'),\000d\000a('What you do speaks so loudly that I cannot hear what you say.', 'Ralph', 'Waldo Emerson'),\000d\000a('The future belongs to those who believe in the beauty of their dreams.', 'Eleanor', 'Roosevelt'),\000d\000a('Strive not to be a success, but rather to be of value.', 'Albert', 'Einstein');"; SQL statement:
+INSERT INTO quote (text, author_first_name, author_last_name) VALUES
+('Opportunities don’t happen. You create them.', 'Chris', 'Grosser'),
+('Success is not the key to happiness. Happiness is the key to success.', 'Albert', 'Schweitzer'),
+('Your time is limited, so don’t waste it living someone else’s life.', 'Steve', 'Jobs'),
+('Do what you can, with what you have, where you are.', 'Theodore', 'Roosevelt'),
+('If you want to lift yourself up, lift up someone else.', 'Booker', 'Washington'),
+('Don’t be afraid to give up the good to go for the great.', 'John', 'D. Rockefeller'),
+('I find that the harder I work, the more luck I seem to have.', 'Thomas', 'Jefferson'),
+('Success usually comes to those who are too busy to be looking for it.', 'Henry David', 'Thoreau'),
+('The way to get started is to quit talking and begin doing.', 'Walt', 'Disney'),
+('Don't let yesterday take up too much of today.', 'Will', 'Rogers'),
+('If you are not willing to risk the usual, you will have to settle for the ordinary.', 'Jim', 'Rohn'),
+('The ones who are crazy enough to think they can change the world, are the ones that do.', 'Rob', 'Siltanen'),
+('Hardships often prepare ordinary people for an extraordinary destiny.', 'C.S.', 'Lewis'),
+('Success is walking from failure to failure with no loss of enthusiasm.', 'Winston', 'Churchill'),
+('The only limit to our realization of tomorrow is our doubts of today.', 'Franklin', 'Roosevelt'),
+('The only place where success comes before work is in the dictionary.', 'Vidal', 'Sassoon'),
+('Believe you can and you’re halfway there.', 'Theodore', 'Roosevelt'),
+('What you do speaks so loudly that I cannot hear what you say.', 'Ralph', 'Waldo Emerson'),
+('The future belongs to those who believe in the beauty of their dreams.', 'Eleanor', 'Roosevelt'),
+('Strive not to be a success, but rather to be of value.', 'Albert', 'Einstein'); [42000-232]
+2025-08-02 17:02:31.441024-05:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "INSERT INTO quote (text, author_first_name, author_last_name) VALUES\000d\000a('Opportunities don’t happen. You create them.', 'Chris', 'Grosser'),\000d\000a('Success is not the key to happiness. Happiness is the key to success.', 'Albert', 'Schweitzer'),\000d\000a('Your time is limited, so don’t waste it living someone else’s life.', 'Steve', 'Jobs'),\000d\000a('Do what you can, with what you have, where you are.', 'Theodore', 'Roosevelt'),\000d\000a('If you want to lift yourself up, lift up someone else.', 'Booker', 'Washington'),\000d\000a('Don'[*]t be afraid to give up the good to go for the great.', 'John', 'D. Rockefeller'),\000d\000a('I find that the harder I work, the more luck I seem to have.', 'Thomas', 'Jefferson'),\000d\000a('Success usually comes to those who are too busy to be looking for it.', 'Henry David', 'Thoreau'),\000d\000a('The way to get started is to quit talking and begin doing.', 'Walt', 'Disney'),\000d\000a('Don't let yesterday take up too much of today.', 'Will', 'Rogers'),\000d\000a('If you are not willing to risk the usual, you will have to settle for the ordinary.', 'Jim', 'Rohn'),\000d\000a('The ones who are crazy enough to think they can change the world, are the ones that do.', 'Rob', 'Siltanen'),\000d\000a('Hardships often prepare ordinary people for an extraordinary destiny.', 'C.S.', 'Lewis'),\000d\000a('Success is walking from failure to failure with no loss of enthusiasm.', 'Winston', 'Churchill'),\000d\000a('The only limit to our realization of tomorrow is our doubts of today.', 'Franklin', 'Roosevelt'),\000d\000a('The only place where success comes before work is in the dictionary.', 'Vidal', 'Sassoon'),\000d\000a('Believe you can and you’re halfway there.', 'Theodore', 'Roosevelt'),\000d\000a('What you do speaks so loudly that I cannot hear what you say.', 'Ralph', 'Waldo Emerson'),\000d\000a('The future belongs to those who believe in the beauty of their dreams.', 'Eleanor', 'Roosevelt'),\000d\000a('Strive not to be a success, but rather to be of value.', 'Albert', 'Einstein')"; expected "[, ., ::, AT, FORMAT, *, /, %, +, -, ||, NOT, IS, ILIKE, REGEXP, AND, OR, ,, )"; SQL statement:
+INSERT INTO quote (text, author_first_name, author_last_name) VALUES
+('Opportunities don’t happen. You create them.', 'Chris', 'Grosser'),
+('Success is not the key to happiness. Happiness is the key to success.', 'Albert', 'Schweitzer'),
+('Your time is limited, so don’t waste it living someone else’s life.', 'Steve', 'Jobs'),
+('Do what you can, with what you have, where you are.', 'Theodore', 'Roosevelt'),
+('If you want to lift yourself up, lift up someone else.', 'Booker', 'Washington'),
+('Don't be afraid to give up the good to go for the great.', 'John', 'D. Rockefeller'),
+('I find that the harder I work, the more luck I seem to have.', 'Thomas', 'Jefferson'),
+('Success usually comes to those who are too busy to be looking for it.', 'Henry David', 'Thoreau'),
+('The way to get started is to quit talking and begin doing.', 'Walt', 'Disney'),
+('Don't let yesterday take up too much of today.', 'Will', 'Rogers'),
+('If you are not willing to risk the usual, you will have to settle for the ordinary.', 'Jim', 'Rohn'),
+('The ones who are crazy enough to think they can change the world, are the ones that do.', 'Rob', 'Siltanen'),
+('Hardships often prepare ordinary people for an extraordinary destiny.', 'C.S.', 'Lewis'),
+('Success is walking from failure to failure with no loss of enthusiasm.', 'Winston', 'Churchill'),
+('The only limit to our realization of tomorrow is our doubts of today.', 'Franklin', 'Roosevelt'),
+('The only place where success comes before work is in the dictionary.', 'Vidal', 'Sassoon'),
+('Believe you can and you’re halfway there.', 'Theodore', 'Roosevelt'),
+('What you do speaks so loudly that I cannot hear what you say.', 'Ralph', 'Waldo Emerson'),
+('The future belongs to those who believe in the beauty of their dreams.', 'Eleanor', 'Roosevelt'),
+('Strive not to be a success, but rather to be of value.', 'Albert', 'Einstein') [42001-232]
+2025-08-02 17:02:35.021327-05:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "INSERT INTO quote (text, author_first_name, author_last_name) VALUES\000d\000a('Opportunities don’t happen. You create them.', 'Chris', 'Grosser'),\000d\000a('Success is not the key to happiness. Happiness is the key to success.', 'Albert', 'Schweitzer'),\000d\000a('Your time is limited, so don’t waste it living someone else’s life.', 'Steve', 'Jobs'),\000d\000a('Do what you can, with what you have, where you are.', 'Theodore', 'Roosevelt'),\000d\000a('If you want to lift yourself up, lift up someone else.', 'Booker', 'Washington'),\000d\000a('Dont be afraid to give up the good to go for the great.', 'John', 'D. Rockefeller'),\000d\000a('I find that the harder I work, the more luck I seem to have.', 'Thomas', 'Jefferson'),\000d\000a('Success usually comes to those who are too busy to be looking for it.', 'Henry David', 'Thoreau'),\000d\000a('The way to get started is to quit talking and begin doing.', 'Walt', 'Disney'),\000d\000a('Don't let yesterday take up too much of today.', 'Will', 'Rogers'),\000d\000a('If you are not willing to risk the usual, you will have to settle for the ordinary.', 'Jim', 'Rohn'),\000d\000a('The ones who are crazy enough to think they can change the world, are the ones that do.', 'Rob', 'Siltanen'),\000d\000a('Hardships often prepare ordinary people for an extraordinary destiny.', 'C.S.', 'Lewis'),\000d\000a('Success is walking from failure to failure with no loss of enthusiasm.', 'Winston', 'Churchill'),\000d\000a('The only limit to our realization of tomorrow is our doubts of today.', 'Franklin', 'Roosevelt'),\000d\000a('The only place where success comes before work is in the dictionary.', 'Vidal', 'Sassoon'),\000d\000a('Believe you can and you[*]’re halfway there.', 'Theodore', 'Roosevelt'),\000d\000a('What you do speaks so loudly that I cannot hear what you say.', 'Ralph', 'Waldo Emerson'),\000d\000a('The future belongs to those who believe in the beauty of their dreams.', 'Eleanor', 'Roosevelt'),\000d\000a('Strive not to be a success, but rather to be of value.', 'Albert', 'Einstein');"; SQL statement:
+INSERT INTO quote (text, author_first_name, author_last_name) VALUES
+('Opportunities don’t happen. You create them.', 'Chris', 'Grosser'),
+('Success is not the key to happiness. Happiness is the key to success.', 'Albert', 'Schweitzer'),
+('Your time is limited, so don’t waste it living someone else’s life.', 'Steve', 'Jobs'),
+('Do what you can, with what you have, where you are.', 'Theodore', 'Roosevelt'),
+('If you want to lift yourself up, lift up someone else.', 'Booker', 'Washington'),
+('Dont be afraid to give up the good to go for the great.', 'John', 'D. Rockefeller'),
+('I find that the harder I work, the more luck I seem to have.', 'Thomas', 'Jefferson'),
+('Success usually comes to those who are too busy to be looking for it.', 'Henry David', 'Thoreau'),
+('The way to get started is to quit talking and begin doing.', 'Walt', 'Disney'),
+('Don't let yesterday take up too much of today.', 'Will', 'Rogers'),
+('If you are not willing to risk the usual, you will have to settle for the ordinary.', 'Jim', 'Rohn'),
+('The ones who are crazy enough to think they can change the world, are the ones that do.', 'Rob', 'Siltanen'),
+('Hardships often prepare ordinary people for an extraordinary destiny.', 'C.S.', 'Lewis'),
+('Success is walking from failure to failure with no loss of enthusiasm.', 'Winston', 'Churchill'),
+('The only limit to our realization of tomorrow is our doubts of today.', 'Franklin', 'Roosevelt'),
+('The only place where success comes before work is in the dictionary.', 'Vidal', 'Sassoon'),
+('Believe you can and you’re halfway there.', 'Theodore', 'Roosevelt'),
+('What you do speaks so loudly that I cannot hear what you say.', 'Ralph', 'Waldo Emerson'),
+('The future belongs to those who believe in the beauty of their dreams.', 'Eleanor', 'Roosevelt'),
+('Strive not to be a success, but rather to be of value.', 'Albert', 'Einstein'); [42000-232]
